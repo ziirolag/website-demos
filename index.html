@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taqueria Las Mulas — Keller, TX</title>
+<style>
+  :root{
+    --red:#b3271e;
+    --red-dark:#8c1d16;
+    --green:#1e7a3c;
+    --cream:#fff8ec;
+    --ink:#221a14;
+    --muted:#6b5d4f;
+    --card:#ffffff;
+    --line:#eadfce;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:17px;
+  }
+  a{color:var(--red)}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* Preview banner */
+  .preview-banner{
+    background:#221a14;color:#ffe9b8;
+    text-align:center;
+    font-size:13.5px;font-weight:600;letter-spacing:.02em;
+    padding:10px 16px;
+  }
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,var(--red) 0%,var(--red-dark) 100%);
+    color:#fff;
+    text-align:center;
+    padding:44px 20px 40px;
+  }
+  .hero .kicker{
+    display:inline-block;
+    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.16);
+    padding:6px 14px;border-radius:999px;
+    margin-bottom:16px;
+  }
+  .hero h1{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  .hero .tagline{margin-top:12px;font-size:18px;color:#ffd9d4}
+  .hero .location{margin-top:6px;font-size:16px;color:#fff;opacity:.92}
+  .call-btn{
+    display:block;
+    margin:26px auto 0;
+    max-width:340px;
+    background:#fff;color:var(--red-dark);
+    font-size:19px;font-weight:800;text-decoration:none;
+    padding:16px 20px;border-radius:14px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+  .call-btn:active{transform:scale(.98)}
+  .call-btn .sub{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  .hero .hero-note{margin-top:16px;font-size:14px;color:#ffd9d4}
+
+  /* Sections */
+  section{padding:38px 0 8px}
+  h2{font-size:26px;font-weight:800;margin-bottom:8px}
+  .section-sub{color:var(--muted);margin-bottom:20px}
+
+  /* Menu categories */
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .menu-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 16px;
+  }
+  .menu-card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+  .menu-card p{font-size:14.5px;color:var(--muted)}
+  .menu-note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+  /* Order direct */
+  .order-box{
+    background:var(--green);
+    color:#fff;
+    border-radius:18px;
+    padding:28px 22px;
+    text-align:center;
+  }
+  .order-box h2{color:#fff}
+  .order-box p{color:#dff3e4;margin-bottom:20px}
+  .order-box .call-btn{box-shadow:0 8px 20px rgba(0,0,0,.2);color:var(--green)}
+  .order-points{
+    list-style:none;margin-top:22px;text-align:left;
+    display:grid;gap:10px;
+  }
+  .order-points li{
+    background:rgba(255,255,255,.12);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:15.5px;
+  }
+
+  /* Reviews proof */
+  .ratings{display:grid;gap:12px}
+  .rating-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .rating-score{font-size:34px;font-weight:800;color:var(--red);line-height:1;white-space:nowrap}
+  .rating-card .stars{color:#e8a33d;font-size:16px;letter-spacing:2px}
+  .rating-card .source{font-weight:700}
+  .rating-card .count{color:var(--muted);font-size:14.5px}
+
+  /* Contact */
+  .contact-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    display:grid;gap:16px;
+  }
+  .contact-row .label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .contact-row .value{font-size:18px;font-weight:600}
+  .contact-row a{text-decoration:none}
+  .directions-btn,.fb-btn{
+    display:block;text-align:center;
+    font-weight:700;text-decoration:none;
+    padding:14px;border-radius:12px;font-size:16.5px;
+  }
+  .directions-btn{background:var(--red);color:#fff}
+  .fb-btn{background:#1877f2;color:#fff}
+
+  footer{
+    margin-top:44px;
+    background:#221a14;color:#cbbfa9;
+    text-align:center;
+    padding:26px 20px 90px;
+    font-size:14px;
+  }
+  footer .fname{color:#fff;font-weight:700;font-size:16px}
+
+  /* Sticky mobile call bar */
+  .sticky-call{
+    position:fixed;left:0;right:0;bottom:0;
+    background:#fff;
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 16px rgba(0,0,0,.08);
+  }
+  .sticky-call a{
+    display:block;text-align:center;
+    background:var(--red);color:#fff;
+    font-weight:800;font-size:17px;text-decoration:none;
+    padding:14px;border-radius:12px;
+  }
+
+  @media (min-width:560px){
+    .hero h1{font-size:48px}
+    .ratings{grid-template-columns:repeat(3,1fr)}
+    .rating-card{flex-direction:column;text-align:center;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Preview demonstration built for Taqueria Las Mulas — not yet the business's live website.</div>
+
+<header class="hero">
+  <span class="kicker">Keller, Texas</span>
+  <h1>Taqueria Las Mulas</h1>
+  <p class="tagline">Real-deal tacos and Mexican favorites, right on Main Street.</p>
+  <p class="location">201 N Main St, Keller, TX 76248</p>
+  <a class="call-btn" href="tel:+16825930088">
+    Call to Order: 682-593-0088
+    <span class="sub">Tap to call — skip the delivery apps</span>
+  </a>
+  <p class="hero-note">Rated by 1,000+ customers on DoorDash alone.</p>
+</header>
+
+<main class="wrap">
+
+  <section id="menu">
+    <h2>Menu Favorites</h2>
+    <p class="section-sub">The categories Keller keeps coming back for. Call ahead and we'll have it hot and ready.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Tacos</h3>
+        <p>Street-style tacos with your choice of meat, onion, cilantro, and salsa.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Burritos</h3>
+        <p>Big, loaded burritos built to order — beans, rice, and all the fixings.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Quesadillas</h3>
+        <p>Cheesy, griddled, and made fresh — a favorite for the whole table.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Tortas</h3>
+        <p>Hearty Mexican sandwiches piled high on fresh telera bread.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Plates &amp; Combos</h3>
+        <p>Full plates with rice, beans, and your favorite entrée.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Breakfast</h3>
+        <p>Breakfast tacos and plates to start the day right.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Sides</h3>
+        <p>Elote, beans, rice, chips, salsa, and guacamole.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Drinks</h3>
+        <p>Aguas frescas and Mexican sodas, ice cold.</p>
+      </div>
+    </div>
+    <p class="menu-note">Full menu and today's specials available by phone — call <a href="tel:+16825930088">682-593-0088</a>.</p>
+  </section>
+
+  <section id="order">
+    <div class="order-box">
+      <h2>Order Direct — Call Us First</h2>
+      <p>Right now, most online orders reach us through DoorDash and Uber Eats — and those apps take a cut of every single order. Ordering direct by phone is faster for you and better for a local Keller kitchen.</p>
+      <a class="call-btn" href="tel:+16825930088">Call 682-593-0088 to Order</a>
+      <ul class="order-points">
+        <li><strong>No app fees</strong> added on top of your food.</li>
+        <li><strong>Straight to the kitchen</strong> — your order goes to the people making it.</li>
+        <li><strong>Every dollar stays local</strong> instead of going to a delivery platform.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>Keller Keeps Rating Us</h2>
+    <p class="section-sub">Real ratings from the platforms where our customers already order and review:</p>
+    <div class="ratings">
+      <div class="rating-card">
+        <div class="rating-score">4.2</div>
+        <div>
+          <div class="stars" aria-hidden="true">★★★★☆</div>
+          <div class="source">DoorDash</div>
+          <div class="count">1,000+ ratings</div>
+        </div>
+      </div>
+      <div class="rating-card">
+        <div class="rating-score">4.6</div>
+        <div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <div class="source">Uber Eats</div>
+          <div class="count">440+ ratings</div>
+        </div>
+      </div>
+      <div class="rating-card">
+        <div class="rating-score">4.0</div>
+        <div>
+          <div class="stars" aria-hidden="true">★★★★☆</div>
+          <div class="source">Google</div>
+          <div class="count">357 reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Find Us in Keller</h2>
+    <p class="section-sub">Stop by, call in an order, or follow along on Facebook.</p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="label">Address</div>
+        <div class="value">201 N Main St, Keller, TX 76248</div>
+      </div>
+      <div class="contact-row">
+        <div class="label">Phone</div>
+        <div class="value"><a href="tel:+16825930088">682-593-0088</a></div>
+      </div>
+      <a class="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Taqueria+Las+Mulas+201+N+Main+St+Keller+TX+76248">Get Directions</a>
+      <a class="fb-btn" href="https://www.facebook.com/taqueria.mulas">Follow us on Facebook</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fname">Taqueria Las Mulas</div>
+  <div>201 N Main St, Keller, TX 76248 · 682-593-0088</div>
+  <div style="margin-top:10px">Preview demonstration — not yet the business's live website.</div>
+</footer>
+
+<div class="sticky-call">
+  <a href="tel:+16825930088">Call to Order — 682-593-0088</a>
+</div>
+
+</body>
+</html>
