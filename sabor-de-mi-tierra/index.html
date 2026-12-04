@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor de mi Tierra — Keller, TX</title>
+<style>
+  :root{
+    --teal:#0e5a52;
+    --teal-dark:#093f39;
+    --orange:#e07a2f;
+    --orange-dark:#b85c1c;
+    --sand:#f7f2e9;
+    --ink:#20241f;
+    --muted:#6f6a5e;
+    --card:#ffffff;
+    --line:#e7ddcb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:17px;
+  }
+  a{color:var(--teal)}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* Preview banner */
+  .preview-banner{
+    background:#20241f;color:#ffd9ae;
+    text-align:center;
+    font-size:13.5px;font-weight:600;letter-spacing:.02em;
+    padding:10px 16px;
+  }
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,var(--teal) 0%,var(--teal-dark) 100%);
+    color:#fff;
+    text-align:center;
+    padding:44px 20px 40px;
+  }
+  .hero .kicker{
+    display:inline-block;
+    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.16);
+    padding:6px 14px;border-radius:999px;
+    margin-bottom:16px;
+  }
+  .hero h1{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  .hero .tagline{margin-top:12px;font-size:18px;color:#ffe3c2}
+  .hero .location{margin-top:6px;font-size:16px;color:#fff;opacity:.92}
+  .call-btn{
+    display:block;
+    margin:26px auto 0;
+    max-width:340px;
+    background:var(--orange);color:#fff;
+    font-size:19px;font-weight:800;text-decoration:none;
+    padding:16px 20px;border-radius:14px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+  .call-btn:active{transform:scale(.98)}
+  .call-btn .sub{display:block;font-size:13.5px;font-weight:600;color:#ffe3c2;margin-top:2px}
+  .hero .hero-note{margin-top:16px;font-size:14px;color:#ffe3c2}
+
+  /* Sections */
+  section{padding:38px 0 8px}
+  h2{font-size:26px;font-weight:800;margin-bottom:8px}
+  .section-sub{color:var(--muted);margin-bottom:20px}
+
+  /* Menu categories */
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .menu-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 16px;
+  }
+  .menu-card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+  .menu-card p{font-size:14.5px;color:var(--muted)}
+  .menu-note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+  /* Call-ahead box */
+  .order-box{
+    background:var(--orange);
+    color:#fff;
+    border-radius:18px;
+    padding:28px 22px;
+    text-align:center;
+  }
+  .order-box h2{color:#fff}
+  .order-box p{color:#ffedd9;margin-bottom:20px}
+  .order-box .call-btn{background:#fff;color:var(--orange-dark);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .order-box .call-btn .sub{color:var(--muted)}
+  .order-points{
+    list-style:none;margin-top:22px;text-align:left;
+    display:grid;gap:10px;
+  }
+  .order-points li{
+    background:rgba(255,255,255,.14);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:15.5px;
+  }
+
+  /* Reviews proof */
+  .ratings{display:grid;gap:12px}
+  .rating-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .rating-score{font-size:34px;font-weight:800;color:var(--teal);line-height:1;white-space:nowrap}
+  .rating-card .source{font-weight:700}
+  .rating-card .count{color:var(--muted);font-size:14.5px}
+
+  /* Hours + contact */
+  .contact-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    display:grid;gap:16px;
+  }
+  .contact-row .label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .contact-row .value{font-size:18px;font-weight:600}
+  .contact-row a{text-decoration:none}
+  .directions-btn{
+    display:block;text-align:center;
+    font-weight:700;text-decoration:none;
+    padding:14px;border-radius:12px;font-size:16.5px;
+    background:var(--teal);color:#fff;
+  }
+
+  footer{
+    margin-top:44px;
+    background:#20241f;color:#cfc6b2;
+    text-align:center;
+    padding:26px 20px 90px;
+    font-size:14px;
+  }
+  footer .fname{color:#fff;font-weight:700;font-size:16px}
+
+  /* Sticky mobile call bar */
+  .sticky-call{
+    position:fixed;left:0;right:0;bottom:0;
+    background:#fff;
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 16px rgba(0,0,0,.08);
+  }
+  .sticky-call a{
+    display:block;text-align:center;
+    background:var(--orange);color:#fff;
+    font-weight:800;font-size:17px;text-decoration:none;
+    padding:14px;border-radius:12px;
+  }
+
+  @media (min-width:560px){
+    .hero h1{font-size:48px}
+    .ratings{grid-template-columns:repeat(2,1fr)}
+    .rating-card{flex-direction:column;text-align:center;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Preview demonstration built for Sabor de mi Tierra — not yet the business's live website.</div>
+
+<header class="hero">
+  <span class="kicker">Keller, Texas</span>
+  <h1>Sabor de mi Tierra</h1>
+  <p class="tagline">The little taqueria inside the Shell station on Keller Parkway — nothing fancy, just real food.</p>
+  <p class="location">797 Keller Pkwy, Keller, TX 76248</p>
+  <a class="call-btn" href="tel:+16825937774">
+    Call to Order: 682-593-7774
+    <span class="sub">Tap to call — we'll have it ready</span>
+  </a>
+  <p class="hero-note">Open Monday–Saturday, 7 AM – 4 PM. Closed Sundays.</p>
+</header>
+
+<main class="wrap">
+
+  <section id="menu">
+    <h2>Menu Favorites</h2>
+    <p class="section-sub">Breakfast and lunch, made fresh through the day. Call ahead and skip the wait.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Tacos</h3>
+        <p>Street-style tacos with your choice of meat, onion, cilantro, and salsa.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Breakfast Tacos</h3>
+        <p>Eggs and all the fixings, wrapped up hot — ready from 7 AM.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Burritos</h3>
+        <p>Big, loaded burritos built to order — beans, rice, and all the fixings.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Quesadillas</h3>
+        <p>Cheesy, griddled, and made fresh to order.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Tortas</h3>
+        <p>Hearty Mexican sandwiches piled high on fresh telera bread.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Plates &amp; Combos</h3>
+        <p>Full plates with rice, beans, and your favorite entrée.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Sides</h3>
+        <p>Elote, beans, rice, chips, salsa, and guacamole.</p>
+      </div>
+      <div class="menu-card">
+        <h3>Drinks</h3>
+        <p>Aguas frescas and Mexican sodas, ice cold.</p>
+      </div>
+    </div>
+    <p class="menu-note">Full menu and today's specials available by phone — call <a href="tel:+16825937774">682-593-7774</a>.</p>
+  </section>
+
+  <section id="order">
+    <div class="order-box">
+      <h2>Order by Phone — No Apps, No Line</h2>
+      <p>We're not on DoorDash or Uber Eats, and there's no app for us — the fastest way to eat here is a phone call. Call ahead, tell us what you want, and your order is ready when you pull in. No waiting in the gas station line while your food gets made.</p>
+      <a class="call-btn" href="tel:+16825937774">Call 682-593-7774 to Order
+        <span class="sub">Call-ahead pickup</span>
+      </a>
+      <ul class="order-points">
+        <li><strong>Call ahead, walk straight in</strong> — your food is ready at the counter.</li>
+        <li><strong>It gets busy</strong> — a two-person kitchen at lunch rush means a call beats the line every time.</li>
+        <li><strong>Breakfast from 7 AM</strong> — order on your way and grab it with your gas stop.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>What Keller Says</h2>
+    <p class="section-sub">Real ratings from the directories where customers review us:</p>
+    <div class="ratings">
+      <div class="rating-card">
+        <div class="rating-score">3.5</div>
+        <div>
+          <div class="source">RestaurantJump</div>
+          <div class="count">44 reviews (Google-sourced)</div>
+        </div>
+      </div>
+      <div class="rating-card">
+        <div class="rating-score">3.8</div>
+        <div>
+          <div class="source">Restaurantji</div>
+          <div class="count">33 reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Find Us in Keller</h2>
+    <p class="section-sub">Inside the Shell station at 797 Keller Parkway — fuel up, eat well.</p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="label">Address</div>
+        <div class="value">797 Keller Pkwy, Keller, TX 76248</div>
+        <div style="color:var(--muted);font-size:14.5px">Inside the Shell gas station</div>
+      </div>
+      <div class="contact-row">
+        <div class="label">Phone</div>
+        <div class="value"><a href="tel:+16825937774">682-593-7774</a></div>
+      </div>
+      <div class="contact-row">
+        <div class="label">Hours</div>
+        <div class="value">Monday–Saturday: 7:00 AM – 4:00 PM</div>
+        <div style="color:var(--muted);font-size:14.5px">Sunday: Closed</div>
+      </div>
+      <a class="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sabor+de+mi+Tierra+797+Keller+Pkwy+Keller+TX+76248">Get Directions</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fname">Sabor de mi Tierra</div>
+  <div>797 Keller Pkwy, Keller, TX 76248 · 682-593-7774</div>
+  <div>Mon–Sat 7 AM – 4 PM · Sun Closed</div>
+  <div style="margin-top:10px">Preview demonstration — not yet the business's live website.</div>
+</footer>
+
+<div class="sticky-call">
+  <a href="tel:+16825937774">Call to Order — 682-593-7774</a>
+</div>
+
+</body>
+</html>
